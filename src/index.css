@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", "Baloo Bhaijaan 2", serif;
+
+  --color-paper: #FBFBF8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F4EE;
+  --color-ink: #1B2420;
+  --color-ink-muted: #526058;
+  --color-border-soft: #E2E6DF;
+
+  --color-emerald-primary: #0D6E52;
+  --color-emerald-hover: #09523D;
+  --color-emerald-tint: #E9F4EF;
+
+  --color-gold-accent: #C4841D;
+  --color-gold-tint: #FDF5E6;
+
+  --color-sky-audio: #0284C7;
+  --color-sky-tint: #EBF6FC;
+
+  --color-coral-error: #C83E37;
+  --color-coral-tint: #FCEEEC;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  line-height: 2.05;
+}
+
+.font-arabic-display {
+  font-family: var(--font-arabic);
+  line-height: 1.75;
+}
+
+.font-arabic-cover {
+  font-family: "Baloo Bhaijaan 2", "Amiri", sans-serif;
+}
+
+.tashkeel-stack {
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-contextual;
+  font-feature-settings: "liga" 0, "dlig" 0, "calt" 0, "kern" 0;
+}
+
+.arabic-base-mask {
+  -webkit-text-stroke: 0.35px currentColor;
+  paint-order: stroke fill;
+}
+
+.storybook-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.storybook-card:hover {
+  transform: translateY(-2px);
+}
+
+.word-token-interactive {
+  display: inline;
+  border-radius: 0.375rem;
+  padding: 0 0.16rem;
+  transition: background-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+}
+
+.word-token-interactive:hover {
+  background-color: #FDF5E6;
+  color: #0D6E52;
+}
+
+.word-token-interactive:focus-visible {
+  outline: 2px solid #0D6E52;
+  outline-offset: 2px;
+}
+
+.word-hover-meaning {
+  display: inline;
+  border-radius: 0.25rem;
+  transition: background-color 120ms ease;
+}
+
+.word-hover-meaning:hover {
+  background-color: rgba(196, 132, 29, 0.16);
+}
+
+.word-karaoke-active {
+  background-color: #FDE68A;
+  color: #78350F;
+  box-shadow: 0 0 0 2px #F59E0B, 0 3px 10px -2px rgba(196, 132, 29, 0.35);
+  border-radius: 0.45rem;
+  transition: background-color 80ms ease, color 80ms ease, box-shadow 80ms ease;
+}
+
+.word-karaoke-active:hover {
+  background-color: #FCD34D;
+  color: #78350F;
+}
+
+.word-karaoke-spoken {
+  color: #0D6E52;
+}
+
+/* Color-coded Arabic Tashkeel (only color so HarfBuzz keeps cursive ligatures intact) */
+.tashkeel-fathah {
+  color: #DC2626;
+}
+
+.tashkeel-kasrah {
+  color: #2563EB;
+}
+
+.tashkeel-dammah {
+  color: #059669;
+}
+
+.tashkeel-sukun {
+  color: #D97706;
+}
+
+.tashkeel-shaddah {
+  color: #9333EA;
+}
+
+.tashkeel-maddah {
+  color: #0D9488;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(55vh) rotate(320deg);
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  animation: confetti-fall 1.8s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes audio-pulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.audio-wave-bar {
+  animation: audio-pulse 0.85s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes spotlight-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-spotlight-in {
+  animation: spotlight-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+
+.book-spread-surface {
+  background-color: #FAF9F4;
+  background-image: linear-gradient(
+    to right,
+    rgba(27, 36, 32, 0.03) 0%,
+    rgba(27, 36, 32, 0) 4%,
+    rgba(27, 36, 32, 0) 96%,
+    rgba(27, 36, 32, 0.03) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storybook-card,
+  .storybook-card:hover,
+  .audio-wave-bar,
+  .animate-page-enter,
+  .animate-pop-in,
+  .animate-spotlight-in,
+  .confetti-piece,
+  .word-karaoke-active {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}

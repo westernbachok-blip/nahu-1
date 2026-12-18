@@ -1,0 +1,8 @@
+{
+  "name": "Nahu Tingkatan 1 - versi 2",
+  "description": "Buku teks interaktif Tatabahasa Arab Tahun 1 Yayasan Islam Kelantan (At-Taysir fi al-Nahwi) — 12 pelajaran Nahu lengkap dengan contoh berbaris, peta minda Al-Khulasah, audio sebutan Arab, analisis kata I'rab & Saraf, dan latihan interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
